@@ -1620,6 +1620,31 @@
                 renderProduction();
             }
         });
+
+        // ===== INTEGRAÇÃO COM GOOGLE SHEETS =====
+        const SHEETS_ID = '1W5FRf2xVFkMZsvzzlfhacuF3XJV7NycOArKuB5cJCHA';
+        const SHEETS_API_KEY = 'AIzaSyDe6EQoZLvw6bzJXWyQXnrN_R1q4F5lF6M';
+
+        async function loadGoogleSheetsData() {
+              try {
+                      const ranges = ['tarefas', 'pagamentos', 'produtos', 'sugestoes'];
+                      for (const range of ranges) {
+                                const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEETS_ID}/values/${range}?key=${SHEETS_API_KEY}`;
+                                const response = await fetch(url);
+                                const data = await response.json();
+                                console.log(`Dados de ${range}:`, data);
+                                localStorage.setItem(range, JSON.stringify(data.values || []));
+                      }
+              } catch (error) {
+                      console.error('Erro ao carregar dados do Google Sheets:', error);
+              }
+        }
+
+        // Carrega dados ao iniciar
+        loadGoogleSheetsData();
+
+        // Sincroniza a cada 30 segundos
+        setInterval(loadGoogleSheetsData, 30000);
     </script>
 </body>
 </html>
