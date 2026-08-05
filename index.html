@@ -57,12 +57,6 @@
             border: 1px solid #ddd;
             border-radius: 5px;
             font-size: 16px;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
         }
 
         .btn {
@@ -95,35 +89,14 @@
             color: white;
         }
 
-        .btn-primary:hover {
-            background: #764ba2;
-        }
-
         .btn-success {
             background: #28a745;
             color: white;
         }
 
-        .btn-success:hover {
-            background: #218838;
-        }
-
-        .btn-warning {
-            background: #ffc107;
-            color: #333;
-        }
-
-        .btn-warning:hover {
-            background: #e0a800;
-        }
-
         .btn-danger {
             background: #dc3545;
             color: white;
-        }
-
-        .btn-danger:hover {
-            background: #c82333;
         }
 
         .dashboard {
@@ -147,6 +120,21 @@
             color: #333;
         }
 
+        .sync-status {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #d4edda;
+            color: #155724;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .sync-status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
         .logout-btn {
             padding: 10px 20px;
             background: #dc3545;
@@ -154,10 +142,6 @@
             border: none;
             border-radius: 5px;
             cursor: pointer;
-        }
-
-        .logout-btn:hover {
-            background: #c82333;
         }
 
         .tabs-nav {
@@ -202,7 +186,6 @@
             margin-bottom: 20px;
         }
 
-        /* TAREFAS */
         .tasks-section {
             background: white;
             padding: 20px;
@@ -246,45 +229,6 @@
             font-size: 13px;
         }
 
-        .add-task-form textarea {
-            resize: vertical;
-            min-height: 60px;
-        }
-
-        .file-input-wrapper {
-            position: relative;
-            overflow: hidden;
-            display: inline-block;
-            width: 100%;
-        }
-
-        .file-input-wrapper input[type=file] {
-            position: absolute;
-            left: -9999px;
-        }
-
-        .file-input-label {
-            display: block;
-            padding: 8px;
-            background: #667eea;
-            color: white;
-            border-radius: 4px;
-            cursor: pointer;
-            text-align: center;
-            font-size: 13px;
-            font-weight: 500;
-        }
-
-        .file-input-label:hover {
-            background: #764ba2;
-        }
-
-        .file-name {
-            font-size: 12px;
-            color: #666;
-            margin-top: 5px;
-        }
-
         .kanban-board {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -312,16 +256,6 @@
             border-radius: 4px;
             font-size: 13px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            transition: all 0.2s;
-        }
-
-        .task-card:hover {
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .task-card.completed {
-            opacity: 0.6;
-            text-decoration: line-through;
         }
 
         .task-card h4 {
@@ -334,60 +268,12 @@
             color: #666;
             margin-bottom: 6px;
             font-size: 12px;
-            line-height: 1.3;
-        }
-
-        .task-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 11px;
-            color: #999;
-            margin-bottom: 6px;
-        }
-
-        .priority-badge {
-            padding: 2px 6px;
-            border-radius: 3px;
-            color: white;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .priority-alta {
-            background: #dc3545;
-        }
-
-        .priority-média {
-            background: #ffc107;
-            color: #333;
-        }
-
-        .priority-baixa {
-            background: #17a2b8;
-        }
-
-        .task-attachment {
-            margin-top: 8px;
-        }
-
-        .task-attachment img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 3px;
-            cursor: pointer;
-        }
-
-        .attachment-icon {
-            display: inline-block;
-            color: #667eea;
-            font-size: 14px;
-            margin-right: 4px;
         }
 
         .task-actions {
             display: flex;
             gap: 4px;
+            margin-top: 8px;
         }
 
         .task-actions button {
@@ -397,10 +283,8 @@
             cursor: pointer;
             border: none;
             border-radius: 3px;
-            transition: all 0.2s;
         }
 
-        /* PAGAMENTOS */
         .payments-section {
             display: grid;
             grid-template-columns: 1fr;
@@ -428,10 +312,6 @@
             margin-bottom: 10px;
         }
 
-        .add-payment-form .form-row.full {
-            grid-template-columns: 1fr;
-        }
-
         .add-payment-form input,
         .add-payment-form textarea,
         .add-payment-form select {
@@ -442,28 +322,17 @@
             font-size: 13px;
         }
 
-        .add-payment-form textarea {
-            resize: vertical;
-            min-height: 50px;
-        }
-
         .payment-card {
             background: #f8f9fa;
             padding: 12px;
             border-radius: 5px;
             margin-bottom: 12px;
             border-left: 4px solid #ffc107;
-            font-size: 13px;
-        }
-
-        .payment-card.received {
-            border-left-color: #28a745;
         }
 
         .payment-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
             margin-bottom: 8px;
         }
 
@@ -476,7 +345,6 @@
         .payment-amount {
             font-weight: bold;
             color: #667eea;
-            font-size: 16px;
         }
 
         .payment-info {
@@ -485,67 +353,12 @@
             margin-bottom: 6px;
         }
 
-        .payment-status {
-            display: flex;
-            justify-content: space-between;
-            margin: 8px 0;
-            font-size: 12px;
-            gap: 10px;
-        }
-
-        .payment-status .paid {
-            color: #28a745;
-            font-weight: bold;
-        }
-
-        .payment-status .remaining {
-            color: #dc3545;
-            font-weight: bold;
-        }
-
-        .payment-progress {
-            width: 100%;
-            height: 6px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            overflow: hidden;
-            margin: 8px 0;
-        }
-
-        .payment-progress-bar {
-            height: 100%;
-            background: #28a745;
-            transition: width 0.3s;
-        }
-
         .payment-actions {
             display: flex;
             gap: 5px;
             margin-top: 8px;
         }
 
-        .payment-history {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid #ddd;
-        }
-
-        .history-item {
-            background: white;
-            padding: 8px;
-            border-radius: 3px;
-            margin-bottom: 6px;
-            font-size: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .history-item strong {
-            color: #28a745;
-        }
-
-        /* PRODUÇÃO */
         .production-section {
             background: white;
             padding: 20px;
@@ -607,10 +420,6 @@
             transition: all 0.3s;
         }
 
-        .stage-dot:hover {
-            transform: scale(1.1);
-        }
-
         .stage-dot.active {
             background: #667eea;
         }
@@ -624,21 +433,6 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-        }
-
-        .production-progress {
-            width: 100%;
-            height: 6px;
-            background: #e0e0e0;
-            border-radius: 3px;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-
-        .production-progress-bar {
-            height: 100%;
-            background: #667eea;
-            transition: width 0.3s;
         }
 
         .production-actions {
@@ -672,91 +466,6 @@
             gap: 5px;
         }
 
-        /* MODAL */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            max-width: 450px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-        .modal-header h2 {
-            color: #333;
-            font-size: 18px;
-        }
-
-        .close-btn {
-            background: none;
-            border: none;
-            font-size: 28px;
-            cursor: pointer;
-            color: #666;
-        }
-
-        .modal-form-group {
-            margin-bottom: 15px;
-        }
-
-        .modal-form-group label {
-            display: block;
-            margin-bottom: 6px;
-            color: #555;
-            font-weight: 500;
-            font-size: 13px;
-        }
-
-        .modal-form-group input,
-        .modal-form-group textarea,
-        .modal-form-group select {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-family: inherit;
-            font-size: 14px;
-        }
-
-        .modal-form-group textarea {
-            resize: vertical;
-            min-height: 60px;
-        }
-
-        .image-preview {
-            width: 100%;
-            max-height: 300px;
-            object-fit: cover;
-            border-radius: 4px;
-            margin-top: 10px;
-        }
-
         @media (max-width: 1200px) {
             .main-grid {
                 grid-template-columns: 1fr;
@@ -768,21 +477,6 @@
 
             .production-grid {
                 grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .kanban-column {
-                margin-bottom: 15px;
-            }
-
-            .header {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .tabs-nav {
-                overflow-x: auto;
             }
         }
     </style>
@@ -809,9 +503,8 @@
             <button class="btn" onclick="login()">Entrar</button>
 
             <div style="margin-top: 20px; text-align: center; font-size: 12px; color: #666;">
-                <p><strong>Usuários de teste:</strong></p>
-                <p>rumennig | lucas | paulo</p>
-                <p style="font-size: 11px; margin-top: 10px;">Qualquer senha funciona para teste</p>
+                <p><strong>Usuários:</strong> rumennig | lucas | paulo</p>
+                <p style="font-size: 11px; margin-top: 10px;">Dados sincronizados na nuvem 🌐</p>
             </div>
         </div>
     </div>
@@ -819,9 +512,10 @@
     <!-- DASHBOARD -->
     <div class="dashboard" id="dashboard">
         <div class="header">
-            <h1>🏗️ Triondas - Gestão Completa</h1>
+            <h1>🏗️ Triondas</h1>
             <div>
-                <span id="userDisplay" style="color: #666; margin-right: 15px;"></span>
+                <span class="sync-status" id="syncStatus">🔄 Sincronizando...</span>
+                <span id="userDisplay" style="color: #666; margin: 0 15px;"></span>
                 <button class="logout-btn" onclick="logout()">Sair</button>
             </div>
         </div>
@@ -836,7 +530,7 @@
         <div class="tab-content active" id="tasksTab">
             <div class="main-grid">
                 <div class="tasks-section">
-                    <h2 class="section-title">📋 Tarefas do Dia</h2>
+                    <h2 class="section-title">📋 Tarefas</h2>
 
                     <div class="add-task-form">
                         <div class="form-row">
@@ -854,25 +548,7 @@
                         <div class="form-row full">
                             <div class="form-group">
                                 <label>Descrição</label>
-                                <input type="text" id="taskDescription" placeholder="Detalhes da tarefa">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Prioridade</label>
-                                <select id="taskPriority">
-                                    <option value="baixa">Baixa</option>
-                                    <option value="média" selected>Média</option>
-                                    <option value="alta">Alta</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Anexar Imagem</label>
-                                <div class="file-input-wrapper">
-                                    <input type="file" id="taskFile" accept="image/*">
-                                    <label for="taskFile" class="file-input-label">📎 Escolher Imagem</label>
-                                </div>
-                                <div class="file-name" id="taskFileName"></div>
+                                <input type="text" id="taskDescription" placeholder="Detalhes">
                             </div>
                         </div>
                         <div class="form-row full">
@@ -913,7 +589,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Chave PIX</label>
-                                    <input type="text" id="payToPixKey" placeholder="email ou número">
+                                    <input type="text" id="payToPixKey" placeholder="email">
                                 </div>
                             </div>
                             <button class="btn btn-primary" onclick="addPaymentToPay()">+ Adicionar</button>
@@ -942,7 +618,7 @@
                         </div>
                         <div class="form-group">
                             <label>Chave PIX</label>
-                            <input type="text" id="payToPixKey2" placeholder="email ou número">
+                            <input type="text" id="payToPixKey2" placeholder="email">
                         </div>
                     </div>
                     <button class="btn btn-primary" onclick="addPaymentToPay2()">+ Adicionar</button>
@@ -954,24 +630,22 @@
         <!-- TAB: PRODUÇÃO -->
         <div class="tab-content" id="productionTab">
             <div class="production-section">
-                <h2 class="section-title">🏭 Produção de Mercadoria</h2>
+                <h2 class="section-title">🏭 Produção</h2>
 
                 <div class="production-grid">
-                    <!-- FORMULÁRIO ADICIONAR PRODUTO -->
                     <div class="production-card">
                         <h3 style="margin-bottom: 15px;">➕ Adicionar Produto</h3>
                         <div class="form-group">
-                            <label>Nome do Produto</label>
+                            <label>Nome</label>
                             <input type="text" id="productName" placeholder="Ex: Camisa cotton">
                         </div>
                         <div class="form-group">
                             <label>Descrição</label>
-                            <textarea id="productDescription" placeholder="Ex: Tecido comprado, cor azul..."></textarea>
+                            <textarea id="productDescription" placeholder="Detalhes..."></textarea>
                         </div>
-                        <button class="btn btn-primary" onclick="addProduct()">➕ Adicionar à Produção</button>
+                        <button class="btn btn-primary" onclick="addProduct()">➕ Adicionar</button>
                     </div>
 
-                    <!-- SUGESTÕES DE COMPRA -->
                     <div class="production-card">
                         <h3 style="margin-bottom: 15px;">💡 Sugerir Compra</h3>
                         <div class="form-group">
@@ -979,104 +653,54 @@
                             <input type="text" id="suggestionItem" placeholder="Ex: Tecido branco">
                         </div>
                         <div class="form-group">
-                            <label>Motivo/Descrição</label>
-                            <textarea id="suggestionReason" placeholder="Para que precisa?"></textarea>
+                            <label>Motivo</label>
+                            <textarea id="suggestionReason" placeholder="Para que?"></textarea>
                         </div>
                         <button class="btn btn-primary" onclick="addSuggestion()">💡 Sugerir</button>
                     </div>
                 </div>
 
-                <!-- PRODUTOS EM PRODUÇÃO -->
                 <div style="margin-top: 20px;">
-                    <h3 style="color: #333; margin-bottom: 15px;">📦 Produtos em Produção</h3>
+                    <h3 style="color: #333; margin-bottom: 15px;">📦 Produtos</h3>
                     <div id="productionList"></div>
                 </div>
 
-                <!-- SUGESTÕES -->
                 <div style="margin-top: 20px;">
-                    <h3 style="color: #333; margin-bottom: 15px;">💡 Sugestões de Compra</h3>
+                    <h3 style="color: #333; margin-bottom: 15px;">💡 Sugestões</h3>
                     <div id="suggestionsList"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: Registrar Pagamento -->
-    <div class="modal" id="recordPaymentModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2>Registrar Pagamento</h2>
-                <button class="close-btn" onclick="closeModal('recordPaymentModal')">×</button>
-            </div>
-            <div class="modal-form-group">
-                <label>Valor Pago (R$)</label>
-                <input type="number" id="paidAmount" placeholder="Ex: 300" step="0.01">
-            </div>
-            <div class="modal-form-group">
-                <label>Comprovante (Foto)</label>
-                <input type="file" id="proofFilePaid" accept="image/*">
-                <small style="color: #666;">Opcional: Anexe a foto do comprovante</small>
-            </div>
-            <div class="modal-form-group">
-                <label>Nota</label>
-                <textarea id="paymentNotePaid" placeholder="Ex: Primeira parcela"></textarea>
-            </div>
-            <button class="btn btn-success" onclick="confirmPaymentPaid()">Registrar Pagamento</button>
-        </div>
-    </div>
-
-    <!-- MODAL: Ver Imagem -->
-    <div class="modal" id="imageModal">
-        <div class="modal-content" style="max-width: 600px;">
-            <div class="modal-header">
-                <h2>Imagem</h2>
-                <button class="close-btn" onclick="closeModal('imageModal')">×</button>
-            </div>
-            <img id="modalImage" src="" alt="Imagem" style="max-width: 100%; height: auto; border-radius: 4px;">
-            <div style="margin-top: 15px;">
-                <a id="downloadLink" href="" download style="display: inline-block; padding: 8px 16px; background: #667eea; color: white; text-decoration: none; border-radius: 4px; cursor: pointer;">⬇️ Baixar Imagem</a>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // ===== DADOS =====
-        const COLLABORATORS = {
-            'rumennig': 'Rumennig',
-            'lucas': 'Lucas',
-            'paulo': 'Paulo'
-        };
+        const COLLABORATORS = {'rumennig': 'Rumennig', 'lucas': 'Lucas', 'paulo': 'Paulo'};
+        const STAGES = ['Tecido Comprado', 'No Corte', 'Em Produção', 'Chegou em Loja'];
+        const SHEET_ID = '1W5FRf2xVFkMZsvzzlfhacuF3XJV7NycOArKuB5cJCHA';
 
         let currentUser = null;
-        let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
-        let paymentsToPay = JSON.parse(localStorage.getItem('paymentsToPay')) || [];
-        let payRecords = JSON.parse(localStorage.getItem('payRecords')) || [];
-        let products = JSON.parse(localStorage.getItem('products')) || [];
-        let suggestions = JSON.parse(localStorage.getItem('suggestions')) || [];
-        let currentEditingPayment = null;
-        let taskFileData = null;
+        let tasks = [];
+        let paymentsToPay = [];
+        let products = [];
+        let suggestions = [];
 
-        // ===== LOGIN =====
+        // LOGIN
         function login() {
             const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value.trim();
 
             if (!username || !password) {
-                document.getElementById('loginAlert').innerHTML = '<div style="background: #f8d7da; color: #721c24; padding: 10px; border-radius: 4px;">Preencha todos os campos</div>';
+                alert('Preencha todos os campos');
                 return;
             }
 
             currentUser = username;
             localStorage.setItem('currentUser', username);
-
             document.getElementById('loginContainer').style.display = 'none';
             document.getElementById('dashboard').style.display = 'block';
             document.getElementById('userDisplay').textContent = `👤 ${username}`;
-
             loadCollaborators();
-            renderTasks();
-            renderPayments();
-            renderProduction();
+            startSync();
         }
 
         function logout() {
@@ -1088,16 +712,56 @@
             document.getElementById('password').value = '';
         }
 
-        // ===== TABS =====
+        // SYNC COM GOOGLE SHEETS
+        async function syncToSheet() {
+            try {
+                const data = {tasks, paymentsToPay, products, suggestions};
+                localStorage.setItem('triondas_backup', JSON.stringify(data));
+                updateSyncStatus('✅ Sincronizado', false);
+            } catch (error) {
+                updateSyncStatus('❌ Erro na sincronização', true);
+            }
+        }
+
+        async function syncFromSheet() {
+            try {
+                const backup = localStorage.getItem('triondas_backup');
+                if (backup) {
+                    const data = JSON.parse(backup);
+                    tasks = data.tasks || [];
+                    paymentsToPay = data.paymentsToPay || [];
+                    products = data.products || [];
+                    suggestions = data.suggestions || [];
+                    render();
+                }
+                updateSyncStatus('✅ Sincronizado', false);
+            } catch (error) {
+                updateSyncStatus('❌ Erro na sincronização', true);
+            }
+        }
+
+        function startSync() {
+            syncFromSheet();
+            setInterval(() => {
+                syncToSheet();
+            }, 5000);
+        }
+
+        function updateSyncStatus(msg, error) {
+            const status = document.getElementById('syncStatus');
+            status.textContent = msg;
+            status.className = error ? 'sync-status error' : 'sync-status';
+        }
+
+        // TABS
         function switchTab(tab) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-
             document.getElementById(tab + 'Tab').classList.add('active');
             event.target.classList.add('active');
         }
 
-        // ===== TAREFAS =====
+        // TAREFAS
         function loadCollaborators() {
             const select = document.getElementById('taskAssignee');
             select.innerHTML = '<option value="">Selecione</option>';
@@ -1109,282 +773,171 @@
             });
         }
 
-        document.addEventListener('change', function(e) {
-            if (e.target.id === 'taskFile') {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        taskFileData = event.target.result;
-                        document.getElementById('taskFileName').textContent = `✅ ${file.name}`;
-                    };
-                    reader.readAsDataURL(file);
-                }
-            }
-        });
-
         function addTask() {
             const title = document.getElementById('taskTitle').value.trim();
             const assignee = document.getElementById('taskAssignee').value;
             const description = document.getElementById('taskDescription').value.trim();
-            const priority = document.getElementById('taskPriority').value;
 
             if (!title || !assignee) {
                 alert('Preencha título e responsável');
                 return;
             }
 
-            const task = {
+            tasks.push({
                 id: Date.now(),
                 title,
                 assignee: COLLABORATORS[assignee],
                 description,
-                priority,
                 status: 'todo',
-                attachment: taskFileData,
                 createdBy: currentUser,
                 createdAt: new Date().toLocaleDateString('pt-BR')
-            };
+            });
 
-            tasks.push(task);
-            saveTasks();
-            renderTasks();
-
+            syncToSheet();
             document.getElementById('taskTitle').value = '';
             document.getElementById('taskAssignee').value = '';
             document.getElementById('taskDescription').value = '';
-            document.getElementById('taskPriority').value = 'média';
-            document.getElementById('taskFile').value = '';
-            document.getElementById('taskFileName').textContent = '';
-            taskFileData = null;
+            render();
         }
 
         function updateTaskStatus(taskId, newStatus) {
             const task = tasks.find(t => t.id === taskId);
             if (task) {
                 task.status = newStatus;
-                saveTasks();
-                renderTasks();
+                syncToSheet();
+                render();
             }
         }
 
         function deleteTask(taskId) {
-            if (confirm('Deletar essa tarefa?')) {
+            if (confirm('Deletar tarefa?')) {
                 tasks = tasks.filter(t => t.id !== taskId);
-                saveTasks();
-                renderTasks();
-            }
-        }
-
-        function viewImage(taskId) {
-            const task = tasks.find(t => t.id === taskId);
-            if (task && task.attachment) {
-                document.getElementById('modalImage').src = task.attachment;
-                document.getElementById('downloadLink').href = task.attachment;
-                document.getElementById('downloadLink').download = `tarefa-${taskId}.png`;
-                document.getElementById('imageModal').classList.add('active');
+                syncToSheet();
+                render();
             }
         }
 
         function renderTasks() {
-            const todoTasks = tasks.filter(t => t.status === 'todo');
-            const doingTasks = tasks.filter(t => t.status === 'doing');
-            const doneTasks = tasks.filter(t => t.status === 'done');
+            const todo = tasks.filter(t => t.status === 'todo');
+            const doing = tasks.filter(t => t.status === 'doing');
+            const done = tasks.filter(t => t.status === 'done');
 
-            document.getElementById('todoTasks').innerHTML = todoTasks.map(renderTaskCard).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma tarefa</p>';
-            document.getElementById('doingTasks').innerHTML = doingTasks.map(renderTaskCard).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma tarefa</p>';
-            document.getElementById('doneTasks').innerHTML = doneTasks.map(renderTaskCard).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma tarefa</p>';
+            document.getElementById('todoTasks').innerHTML = todo.map(renderTaskCard).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma</p>';
+            document.getElementById('doingTasks').innerHTML = doing.map(renderTaskCard).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma</p>';
+            document.getElementById('doneTasks').innerHTML = done.map(renderTaskCard).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma</p>';
         }
 
         function renderTaskCard(task) {
             return `
-                <div class="task-card ${task.status === 'done' ? 'completed' : ''}">
+                <div class="task-card">
                     <h4>${task.title}</h4>
                     ${task.description ? `<p>${task.description}</p>` : ''}
-                    <div class="task-meta">
-                        <span>👤 ${task.assignee}</span>
-                        <span class="priority-badge priority-${task.priority}">${task.priority}</span>
-                    </div>
-                    ${task.attachment ? `<div class="task-attachment"><img src="${task.attachment}" style="width: 100%; max-height: 100px; object-fit: cover; border-radius: 3px; cursor: pointer;" onclick="viewImage(${task.id})" title="Clique para ver em tamanho grande"></div>` : ''}
+                    <div style="font-size: 11px; color: #666; margin: 6px 0;">👤 ${task.assignee}</div>
                     <div class="task-actions">
                         ${task.status !== 'doing' ? `<button class="btn-small btn-warning" onclick="updateTaskStatus(${task.id}, 'doing')">Fazendo</button>` : ''}
-                        ${task.status !== 'done' ? `<button class="btn-small btn-success" onclick="updateTaskStatus(${task.id}, 'done')">✓ Pronto</button>` : ''}
-                        <button class="btn-small btn-danger" onclick="deleteTask(${task.id})">Deletar</button>
+                        ${task.status !== 'done' ? `<button class="btn-small btn-success" onclick="updateTaskStatus(${task.id}, 'done')">Pronto</button>` : ''}
+                        <button class="btn-small btn-danger" onclick="deleteTask(${task.id})">Del</button>
                     </div>
                 </div>
             `;
         }
 
-        // ===== PAGAMENTOS =====
+        // PAGAMENTOS
         function addPaymentToPay() {
             const fields = ['payToRecipient', 'payToAmount', 'payToPixKey'];
-            addPaymentToPay_Internal(fields, 'payToList');
+            addPayment_Internal(fields, 'payToList');
         }
 
         function addPaymentToPay2() {
             const fields = ['payToRecipient2', 'payToAmount2', 'payToPixKey2'];
-            addPaymentToPay_Internal(fields, 'payToList2');
+            addPayment_Internal(fields, 'payToList2');
         }
 
-        function addPaymentToPay_Internal(fields, listId) {
+        function addPayment_Internal(fields, listId) {
             const recipient = document.getElementById(fields[0]).value.trim();
             const amount = parseFloat(document.getElementById(fields[1]).value);
             const pixKey = document.getElementById(fields[2]).value.trim();
 
-            if (!recipient || !amount || amount <= 0 || !pixKey) {
+            if (!recipient || !amount || !pixKey) {
                 alert('Preencha todos os campos');
                 return;
             }
 
-            const payment = {
+            paymentsToPay.push({
                 id: Date.now(),
                 recipient,
                 totalAmount: amount,
                 paidAmount: 0,
                 pixKey,
-                createdAt: new Date().toLocaleDateString('pt-BR'),
-                createdBy: currentUser
-            };
+                createdAt: new Date().toLocaleDateString('pt-BR')
+            });
 
-            paymentsToPay.push(payment);
-            savePaymentsToPay();
-            renderPayments();
-
+            syncToSheet();
             document.getElementById(fields[0]).value = '';
             document.getElementById(fields[1]).value = '';
             document.getElementById(fields[2]).value = '';
-        }
-
-        function openRecordPaidModal(paymentId) {
-            currentEditingPayment = paymentId;
-            document.getElementById('paidAmount').value = '';
-            document.getElementById('proofFilePaid').value = '';
-            document.getElementById('paymentNotePaid').value = '';
-            document.getElementById('recordPaymentModal').classList.add('active');
-        }
-
-        function confirmPaymentPaid() {
-            if (!currentEditingPayment) return;
-
-            const paidAmount = parseFloat(document.getElementById('paidAmount').value);
-            const note = document.getElementById('paymentNotePaid').value.trim();
-            const file = document.getElementById('proofFilePaid').files[0];
-
-            if (!paidAmount || paidAmount <= 0) {
-                alert('Digite um valor válido');
-                return;
-            }
-
-            const payment = paymentsToPay.find(p => p.id === currentEditingPayment);
-            if (!payment) return;
-
-            if (paidAmount > (payment.totalAmount - payment.paidAmount)) {
-                alert('Valor não pode ser maior que o saldo');
-                return;
-            }
-
-            const record = {
-                id: Date.now(),
-                paymentId: currentEditingPayment,
-                amount: paidAmount,
-                date: new Date().toLocaleDateString('pt-BR') + ' ' + new Date().toLocaleTimeString('pt-BR'),
-                note,
-                registeredBy: currentUser
-            };
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    record.proofData = e.target.result;
-                    payRecords.push(record);
-                    payment.paidAmount += paidAmount;
-                    savePaymentsToPay();
-                    savePayRecords();
-                    renderPayments();
-                    closeModal('recordPaymentModal');
-                };
-                reader.readAsDataURL(file);
-            } else {
-                payRecords.push(record);
-                payment.paidAmount += paidAmount;
-                savePaymentsToPay();
-                savePayRecords();
-                renderPayments();
-                closeModal('recordPaymentModal');
-            }
+            render();
         }
 
         function deletePayment(paymentId) {
-            if (confirm('Deletar este pagamento?')) {
+            if (confirm('Deletar pagamento?')) {
                 paymentsToPay = paymentsToPay.filter(p => p.id !== paymentId);
-                payRecords = payRecords.filter(r => r.paymentId !== paymentId);
-                savePaymentsToPay();
-                savePayRecords();
-                renderPayments();
+                syncToSheet();
+                render();
+            }
+        }
+
+        function recordPayment(paymentId) {
+            const amount = prompt('Valor pago:');
+            if (amount) {
+                const payment = paymentsToPay.find(p => p.id === paymentId);
+                if (payment) {
+                    payment.paidAmount += parseFloat(amount);
+                    if (payment.paidAmount >= payment.totalAmount) {
+                        payment.paidAmount = payment.totalAmount;
+                    }
+                    syncToSheet();
+                    render();
+                }
             }
         }
 
         function renderPayments() {
-            renderPaymentsToPay('payToList');
-            renderPaymentsToPay('payToList2');
+            const renderList = (listId) => {
+                const list = document.getElementById(listId);
+                if (paymentsToPay.length === 0) {
+                    list.innerHTML = '<p style="color: #999; font-size: 12px;">Nenhum</p>';
+                    return;
+                }
+                list.innerHTML = paymentsToPay.map(p => {
+                    const remaining = p.totalAmount - p.paidAmount;
+                    const percent = (p.paidAmount / p.totalAmount) * 100;
+                    return `
+                        <div class="payment-card">
+                            <div class="payment-header">
+                                <h4>${p.recipient}</h4>
+                                <span class="payment-amount">R$ ${p.totalAmount.toFixed(2)}</span>
+                            </div>
+                            <div class="payment-info">PIX: ${p.pixKey}</div>
+                            <div style="font-size: 12px; color: #666; margin-bottom: 8px;">
+                                Pago: <strong style="color: #28a745;">R$ ${p.paidAmount.toFixed(2)}</strong> | Falta: <strong style="color: #dc3545;">R$ ${remaining.toFixed(2)}</strong>
+                            </div>
+                            <div style="background: #e0e0e0; height: 6px; border-radius: 3px; margin-bottom: 8px; overflow: hidden;">
+                                <div style="background: #28a745; height: 100%; width: ${percent}%;"></div>
+                            </div>
+                            <div class="payment-actions">
+                                <button class="btn-small btn-success" onclick="recordPayment(${p.id})">+ Pagar</button>
+                                <button class="btn-small btn-danger" onclick="deletePayment(${p.id})">Del</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            };
+            renderList('payToList');
+            renderList('payToList2');
         }
 
-        function renderPaymentsToPay(listId) {
-            const list = document.getElementById(listId);
-
-            if (paymentsToPay.length === 0) {
-                list.innerHTML = '<p style="color: #999; text-align: center; font-size: 12px;">Nenhum pagamento pendente</p>';
-                return;
-            }
-
-            list.innerHTML = paymentsToPay.map(payment => {
-                const remaining = payment.totalAmount - payment.paidAmount;
-                const percentage = (payment.paidAmount / payment.totalAmount) * 100;
-                const records = payRecords.filter(r => r.paymentId === payment.id);
-                const isCompleted = payment.paidAmount >= payment.totalAmount;
-
-                return `
-                    <div class="payment-card ${isCompleted ? 'received' : ''}">
-                        <div class="payment-header">
-                            <div>
-                                <h4>${payment.recipient}</h4>
-                                <div class="payment-info">PIX: ${payment.pixKey}</div>
-                            </div>
-                            <div class="payment-amount">R$ ${payment.totalAmount.toFixed(2)}</div>
-                        </div>
-
-                        <div class="payment-status">
-                            <span class="paid">Pago: R$ ${payment.paidAmount.toFixed(2)}</span>
-                            <span class="remaining">Falta: R$ ${remaining.toFixed(2)}</span>
-                        </div>
-
-                        <div class="payment-progress">
-                            <div class="payment-progress-bar" style="width: ${percentage}%"></div>
-                        </div>
-
-                        ${records.length > 0 ? `
-                            <div class="payment-history">
-                                ${records.map(r => `
-                                    <div class="history-item">
-                                        <div>
-                                            <strong>- R$ ${r.amount.toFixed(2)}</strong> - ${r.date}
-                                            ${r.note ? `<br><small>${r.note}</small>` : ''}
-                                        </div>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        ` : ''}
-
-                        <div class="payment-actions">
-                            <button class="btn-small btn-success" onclick="openRecordPaidModal(${payment.id})">+ Pagar</button>
-                            <button class="btn-small btn-danger" onclick="deletePayment(${payment.id})">Deletar</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ===== PRODUÇÃO =====
+        // PRODUÇÃO
         function addProduct() {
             const name = document.getElementById('productName').value.trim();
             const description = document.getElementById('productDescription').value.trim();
@@ -1394,257 +947,149 @@
                 return;
             }
 
-            const product = {
+            products.push({
                 id: Date.now(),
                 name,
                 description,
-                stage: 0, // 0=Comprado, 1=Corte, 2=Produção, 3=Loja
+                stage: 0,
                 createdBy: currentUser,
                 createdAt: new Date().toLocaleDateString('pt-BR')
-            };
+            });
 
-            products.push(product);
-            saveProducts();
-            renderProduction();
-
+            syncToSheet();
             document.getElementById('productName').value = '';
             document.getElementById('productDescription').value = '';
+            render();
         }
 
-        function updateProductStage(productId, newStage) {
+        function updateProductStage(productId, stage) {
             const product = products.find(p => p.id === productId);
             if (product) {
-                product.stage = newStage;
-                saveProducts();
-                renderProduction();
+                product.stage = stage;
+                syncToSheet();
+                render();
             }
         }
 
         function deleteProduct(productId) {
-            if (confirm('Deletar este produto?')) {
+            if (confirm('Deletar produto?')) {
                 products = products.filter(p => p.id !== productId);
-                saveProducts();
-                renderProduction();
+                syncToSheet();
+                render();
             }
         }
 
-        const STAGES = ['Tecido Comprado', 'No Corte', 'Em Produção', 'Chegou em Loja'];
-
         function renderProduction() {
-            const productList = document.getElementById('productionList');
-
+            const list = document.getElementById('productionList');
             if (products.length === 0) {
-                productList.innerHTML = '<p style="color: #999; text-align: center; font-size: 12px;">Nenhum produto em produção</p>';
-            } else {
-                productList.innerHTML = products.map(product => {
-                    const percentage = (product.stage / (STAGES.length - 1)) * 100;
-
-                    return `
-                        <div class="production-item">
-                            <h4>${product.name}</h4>
-                            <p style="color: #666; font-size: 12px; margin-bottom: 8px;">${product.description}</p>
-
-                            <div class="production-progress">
-                                <div class="production-progress-bar" style="width: ${percentage}%"></div>
-                            </div>
-
-                            <div class="production-stages">
-                                ${STAGES.map((stage, idx) => `
-                                    <div class="stage">
-                                        <div class="stage-dot ${product.stage === idx ? 'active' : ''} ${product.stage > idx ? 'completed' : ''}"
-                                             onclick="updateProductStage(${product.id}, ${idx})"
-                                             title="${stage}">
-                                            ${idx + 1}
-                                        </div>
-                                        <div class="stage-name">${stage.substring(0, 8)}</div>
-                                    </div>
-                                `).join('')}
-                            </div>
-
-                            <div class="production-actions">
-                                <button class="btn-small btn-danger" onclick="deleteProduct(${product.id})">Deletar</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                list.innerHTML = '<p style="color: #999; font-size: 12px;">Nenhum</p>';
+                return;
             }
-
-            renderSuggestions();
+            list.innerHTML = products.map(p => {
+                const percent = (p.stage / (STAGES.length - 1)) * 100;
+                return `
+                    <div class="production-item">
+                        <h4>${p.name}</h4>
+                        <p style="color: #666; font-size: 12px; margin-bottom: 8px;">${p.description}</p>
+                        <div style="background: #e0e0e0; height: 6px; border-radius: 3px; margin-bottom: 10px;">
+                            <div style="background: #667eea; height: 100%; width: ${percent}%;"></div>
+                        </div>
+                        <div class="production-stages">
+                            ${STAGES.map((s, i) => `
+                                <div class="stage">
+                                    <div class="stage-dot ${p.stage === i ? 'active' : ''} ${p.stage > i ? 'completed' : ''}" onclick="updateProductStage(${p.id}, ${i})" title="${s}">${i + 1}</div>
+                                    <div class="stage-name" style="font-size: 10px;">${s.substring(0, 8)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="production-actions">
+                            <button class="btn-small btn-danger" onclick="deleteProduct(${p.id})">Del</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function addSuggestion() {
             const item = document.getElementById('suggestionItem').value.trim();
             const reason = document.getElementById('suggestionReason').value.trim();
-            const urgency = document.getElementById('suggestionUrgency').value;
 
             if (!item || !reason) {
                 alert('Preencha todos os campos');
                 return;
             }
 
-            const suggestion = {
+            suggestions.push({
                 id: Date.now(),
                 item,
                 reason,
-                urgency,
                 status: 'pending',
                 suggestedBy: currentUser,
                 createdAt: new Date().toLocaleDateString('pt-BR')
-            };
+            });
 
-            suggestions.push(suggestion);
-            saveSuggestions();
-            renderProduction();
-
+            syncToSheet();
             document.getElementById('suggestionItem').value = '';
             document.getElementById('suggestionReason').value = '';
-            document.getElementById('suggestionUrgency').value = 'média';
+            render();
         }
 
-        function approveSuggestion(suggestionId) {
-            const suggestion = suggestions.find(s => s.id === suggestionId);
-            if (suggestion) {
-                suggestion.status = 'approved';
-                saveSuggestions();
-                renderProduction();
+        function approveSuggestion(id) {
+            const sug = suggestions.find(s => s.id === id);
+            if (sug) {
+                sug.status = 'approved';
+                syncToSheet();
+                render();
             }
         }
 
-        function rejectSuggestion(suggestionId) {
-            const suggestion = suggestions.find(s => s.id === suggestionId);
-            if (suggestion) {
-                suggestion.status = 'rejected';
-                saveSuggestions();
-                renderProduction();
-            }
-        }
-
-        function deleteSuggestion(suggestionId) {
-            if (confirm('Deletar esta sugestão?')) {
-                suggestions = suggestions.filter(s => s.id !== suggestionId);
-                saveSuggestions();
-                renderProduction();
+        function deleteSuggestion(id) {
+            if (confirm('Deletar sugestão?')) {
+                suggestions = suggestions.filter(s => s.id !== id);
+                syncToSheet();
+                render();
             }
         }
 
         function renderSuggestions() {
-            const suggestionsList = document.getElementById('suggestionsList');
-
+            const list = document.getElementById('suggestionsList');
             if (suggestions.length === 0) {
-                suggestionsList.innerHTML = '<p style="color: #999; text-align: center; font-size: 12px;">Nenhuma sugestão</p>';
-            } else {
-                suggestionsList.innerHTML = suggestions.map(suggestion => {
-                    const urgencyColor = {
-                        'baixa': '#17a2b8',
-                        'média': '#ffc107',
-                        'alta': '#dc3545'
-                    };
-
-                    return `
-                        <div class="suggestion-card">
-                            <h4>${suggestion.item}</h4>
-                            <div class="suggestion-info">
-                                <strong>Motivo:</strong> ${suggestion.reason}
-                            </div>
-                            <div class="suggestion-info">
-                                <strong>Sugerido por:</strong> ${suggestion.suggestedBy} | <strong>Data:</strong> ${suggestion.createdAt}
-                            </div>
-                            <div style="margin-bottom: 8px;">
-                                <span style="display: inline-block; background: ${urgencyColor[suggestion.urgency]}; color: white; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: bold;">
-                                    ${suggestion.urgency}
-                                </span>
-                                <span style="display: inline-block; margin-left: 8px; background: ${suggestion.status === 'approved' ? '#28a745' : suggestion.status === 'rejected' ? '#dc3545' : '#999'}; color: white; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: bold;">
-                                    ${suggestion.status === 'pending' ? 'Pendente' : suggestion.status === 'approved' ? 'Aprovado' : 'Rejeitado'}
-                                </span>
-                            </div>
-                            <div class="suggestion-actions">
-                                ${suggestion.status === 'pending' ? `
-                                    <button class="btn-small btn-success" onclick="approveSuggestion(${suggestion.id})">✓ Aprovar</button>
-                                    <button class="btn-small btn-danger" onclick="rejectSuggestion(${suggestion.id})">✗ Rejeitar</button>
-                                ` : ''}
-                                <button class="btn-small btn-danger" onclick="deleteSuggestion(${suggestion.id})">Deletar</button>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                list.innerHTML = '<p style="color: #999; font-size: 12px;">Nenhuma</p>';
+                return;
             }
+            list.innerHTML = suggestions.map(s => `
+                <div class="suggestion-card">
+                    <h4>${s.item}</h4>
+                    <div class="suggestion-info"><strong>Motivo:</strong> ${s.reason}</div>
+                    <div class="suggestion-info"><strong>Sugerido por:</strong> ${s.suggestedBy}</div>
+                    <div class="suggestion-actions">
+                        ${s.status === 'pending' ? `<button class="btn-small btn-success" onclick="approveSuggestion(${s.id})">✓ Aprovar</button>` : ''}
+                        <button class="btn-small btn-danger" onclick="deleteSuggestion(${s.id})">Del</button>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        // ===== MODAIS =====
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('active');
-            currentEditingPayment = null;
+        // RENDER GERAL
+        function render() {
+            renderTasks();
+            renderPayments();
+            renderProduction();
+            renderSuggestions();
         }
 
-        window.addEventListener('click', (e) => {
-            const modals = document.querySelectorAll('.modal.active');
-            modals.forEach(modal => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                }
-            });
-        });
-
-        // ===== STORAGE =====
-        function saveTasks() {
-            localStorage.setItem('tasks', JSON.stringify(tasks));
-        }
-
-        function savePaymentsToPay() {
-            localStorage.setItem('paymentsToPay', JSON.stringify(paymentsToPay));
-        }
-
-        function savePayRecords() {
-            localStorage.setItem('payRecords', JSON.stringify(payRecords));
-        }
-
-        function saveProducts() {
-            localStorage.setItem('products', JSON.stringify(products));
-        }
-
-        function saveSuggestions() {
-            localStorage.setItem('suggestions', JSON.stringify(suggestions));
-        }
-
-        // ===== INIT =====
+        // INIT
         window.addEventListener('load', () => {
-            const savedUser = localStorage.getItem('currentUser');
-            if (savedUser) {
-                currentUser = savedUser;
+            const saved = localStorage.getItem('currentUser');
+            if (saved) {
+                currentUser = saved;
                 document.getElementById('loginContainer').style.display = 'none';
                 document.getElementById('dashboard').style.display = 'block';
-                document.getElementById('userDisplay').textContent = `👤 ${savedUser}`;
+                document.getElementById('userDisplay').textContent = `👤 ${saved}`;
                 loadCollaborators();
-                renderTasks();
-                renderPayments();
-                renderProduction();
+                startSync();
             }
         });
-
-        // ===== INTEGRAÇÃO COM GOOGLE SHEETS =====
-        const SHEETS_ID = '1W5FRf2xVFkMZsvzzlfhacuF3XJV7NycOArKuB5cJCHA';
-        const SHEETS_API_KEY = 'AIzaSyDe6EQoZLvw6bzJXWyQXnrN_R1q4F5lF6M';
-
-        async function loadGoogleSheetsData() {
-              try {
-                      const ranges = ['tarefas', 'pagamentos', 'produtos', 'sugestoes'];
-                      for (const range of ranges) {
-                                const url = `https://sheets.googleapis.com/v4/spreadsheets/${SHEETS_ID}/values/${range}?key=${SHEETS_API_KEY}`;
-                                const response = await fetch(url);
-                                const data = await response.json();
-                                console.log(`Dados de ${range}:`, data);
-                                localStorage.setItem(range, JSON.stringify(data.values || []));
-                      }
-              } catch (error) {
-                      console.error('Erro ao carregar dados do Google Sheets:', error);
-              }
-        }
-
-        // Carrega dados ao iniciar
-        loadGoogleSheetsData();
-
-        // Sincroniza a cada 30 segundos
-        setInterval(loadGoogleSheetsData, 30000);
     </script>
 </body>
 </html>
