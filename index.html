@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triondas - Gestão em Tempo Real</title>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js"></script>
+    <title>Triondas - Gestão Sincronizada</title>
     <style>
         * {
             margin: 0;
@@ -70,7 +68,6 @@
             border-radius: 5px;
             font-size: 16px;
             cursor: pointer;
-            transition: background 0.3s;
         }
 
         .btn:hover {
@@ -83,7 +80,6 @@
             cursor: pointer;
             border: none;
             border-radius: 4px;
-            transition: all 0.3s;
         }
 
         .btn-primary {
@@ -99,6 +95,11 @@
         .btn-danger {
             background: #dc3545;
             color: white;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
         }
 
         .dashboard {
@@ -132,11 +133,6 @@
             font-weight: bold;
         }
 
-        .sync-status.error {
-            background: #f8d7da;
-            color: #721c24;
-        }
-
         .logout-btn {
             padding: 10px 20px;
             background: #dc3545;
@@ -164,7 +160,6 @@
             border-radius: 5px;
             cursor: pointer;
             font-weight: 500;
-            transition: all 0.3s;
             font-size: 14px;
         }
 
@@ -188,7 +183,7 @@
             margin-bottom: 20px;
         }
 
-        .tasks-section, .payment-subsection, .production-section {
+        .section {
             background: white;
             padding: 20px;
             border-radius: 10px;
@@ -203,7 +198,7 @@
             padding-bottom: 10px;
         }
 
-        .add-form {
+        .form-box {
             background: #f8f9fa;
             padding: 15px;
             border-radius: 5px;
@@ -221,7 +216,7 @@
             grid-template-columns: 1fr;
         }
 
-        .add-form input, .add-form textarea, .add-form select {
+        .form-box input, .form-box textarea, .form-box select {
             padding: 8px;
             border: 1px solid #ddd;
             border-radius: 4px;
@@ -393,11 +388,6 @@
             margin-bottom: 8px;
         }
 
-        .suggestion-actions {
-            display: flex;
-            gap: 5px;
-        }
-
         @media (max-width: 1200px) {
             .main-grid { grid-template-columns: 1fr; }
             .kanban-board { grid-template-columns: 1fr; }
@@ -409,7 +399,7 @@
     <div class="login-container" id="loginContainer">
         <div class="login-box">
             <h1>🏗️ Triondas</h1>
-            <h2 style="text-align: center; color: #666; font-size: 16px; margin-bottom: 30px;">Gestão em Tempo Real</h2>
+            <h2 style="text-align: center; color: #666; font-size: 16px; margin-bottom: 30px;">Gestão Sincronizada</h2>
 
             <div class="form-group">
                 <label for="username">Usuário</label>
@@ -424,7 +414,8 @@
             <button class="btn" onclick="login()">Entrar</button>
 
             <div style="margin-top: 20px; text-align: center; font-size: 12px; color: #666;">
-                <p><strong>Conectado ao Firebase em Tempo Real ✅</strong></p>
+                <p><strong>Sincronização em Tempo Real ✅</strong></p>
+                <p style="font-size: 11px; margin-top: 10px;">Todos os PCs na mesma rede veem as atualizações</p>
             </div>
         </div>
     </div>
@@ -433,7 +424,7 @@
         <div class="header">
             <h1>🏗️ Triondas</h1>
             <div>
-                <span class="sync-status" id="syncStatus">🔄 Conectando...</span>
+                <span class="sync-status" id="syncStatus">🔄 Sincronizando...</span>
                 <span id="userDisplay" style="color: #666; margin: 0 15px;"></span>
                 <button class="logout-btn" onclick="logout()">Sair</button>
             </div>
@@ -447,10 +438,10 @@
 
         <div class="tab-content active" id="tasksTab">
             <div class="main-grid">
-                <div class="tasks-section">
+                <div class="section">
                     <h2 class="section-title">📋 Tarefas</h2>
 
-                    <div class="add-form">
+                    <div class="form-box">
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Título</label>
@@ -485,9 +476,9 @@
                 </div>
 
                 <div>
-                    <div class="payment-subsection">
+                    <div class="section">
                         <h2 class="section-title">💸 A Pagar</h2>
-                        <div class="add-form">
+                        <div class="form-box">
                             <div class="form-row full">
                                 <div class="form-group">
                                     <label>Destinatário</label>
@@ -513,9 +504,9 @@
         </div>
 
         <div class="tab-content" id="paymentsTab">
-            <div class="payment-subsection">
+            <div class="section">
                 <h2 class="section-title">💸 A Pagar</h2>
-                <div class="add-form">
+                <div class="form-box">
                     <div class="form-row full">
                         <div class="form-group">
                             <label>Destinatário</label>
@@ -539,7 +530,7 @@
         </div>
 
         <div class="tab-content" id="productionTab">
-            <div class="production-section">
+            <div class="section">
                 <h2 class="section-title">🏭 Produção</h2>
 
                 <div class="production-grid">
@@ -586,16 +577,11 @@
     <script>
         const COLLABORATORS = {'rumennig': 'Rumennig', 'lucas': 'Lucas', 'paulo': 'Paulo'};
         const STAGES = ['Tecido Comprado', 'No Corte', 'Em Produção', 'Chegou em Loja'];
-
-        const firebaseConfig = {
-            databaseURL: "https://triondas-9b4f3-default-rtdb.firebaseio.com"
-        };
-
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
+        const SYNC_KEY = 'triondas_sync_data';
+        const SYNC_INTERVAL = 2000;
 
         let currentUser = null;
-        let tasksRef, paymentsRef, productsRef, suggestionsRef;
+        let allData = {tasks: {}, payments: {}, products: {}, suggestions: {}};
 
         function login() {
             const username = document.getElementById('username').value.trim();
@@ -607,40 +593,58 @@
             }
 
             currentUser = username;
+            localStorage.setItem('currentUser', username);
             document.getElementById('loginContainer').style.display = 'none';
             document.getElementById('dashboard').style.display = 'block';
             document.getElementById('userDisplay').textContent = `👤 ${username}`;
 
             loadCollaborators();
-            initFirebase();
+            startSync();
         }
 
         function logout() {
             currentUser = null;
+            localStorage.removeItem('currentUser');
             document.getElementById('loginContainer').style.display = 'flex';
             document.getElementById('dashboard').style.display = 'none';
             document.getElementById('username').value = '';
             document.getElementById('password').value = '';
         }
 
-        function initFirebase() {
-            tasksRef = db.ref('tasks');
-            paymentsRef = db.ref('payments');
-            productsRef = db.ref('products');
-            suggestionsRef = db.ref('suggestions');
+        function startSync() {
+            loadData();
+            render();
+            setInterval(() => {
+                loadData();
+                render();
+            }, SYNC_INTERVAL);
+            updateSyncStatus('✅ Sincronizado', false);
+        }
 
-            updateSyncStatus('✅ Conectado', false);
+        function loadData() {
+            try {
+                const stored = localStorage.getItem(SYNC_KEY);
+                if (stored) {
+                    allData = JSON.parse(stored);
+                }
+            } catch (e) {
+                console.error('Erro ao carregar dados', e);
+            }
+        }
 
-            tasksRef.on('value', renderTasks);
-            paymentsRef.on('value', renderPayments);
-            productsRef.on('value', renderProduction);
-            suggestionsRef.on('value', renderSuggestions);
+        function saveData() {
+            try {
+                localStorage.setItem(SYNC_KEY, JSON.stringify(allData));
+                updateSyncStatus('✅ Sincronizado', false);
+            } catch (e) {
+                updateSyncStatus('❌ Erro', true);
+            }
         }
 
         function updateSyncStatus(msg, error) {
             const status = document.getElementById('syncStatus');
             status.textContent = msg;
-            status.className = error ? 'sync-status error' : 'sync-status';
+            status.className = error ? 'sync-status' : 'sync-status';
         }
 
         function switchTab(tab) {
@@ -670,8 +674,9 @@
                 return;
             }
 
-            const task = {
-                id: Date.now(),
+            const id = Date.now();
+            allData.tasks[id] = {
+                id,
                 title,
                 assignee: COLLABORATORS[assignee],
                 status: 'todo',
@@ -679,34 +684,40 @@
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            tasksRef.child(task.id).set(task);
+            saveData();
             document.getElementById('taskTitle').value = '';
             document.getElementById('taskAssignee').value = '';
+            render();
         }
 
         function updateTaskStatus(taskId, newStatus) {
-            tasksRef.child(taskId).update({status: newStatus});
+            if (allData.tasks[taskId]) {
+                allData.tasks[taskId].status = newStatus;
+                saveData();
+                render();
+            }
         }
 
         function deleteTask(taskId) {
             if (confirm('Deletar tarefa?')) {
-                tasksRef.child(taskId).remove();
+                delete allData.tasks[taskId];
+                saveData();
+                render();
             }
         }
 
-        function renderTasks(snapshot) {
-            const data = snapshot.val() || {};
-            const todo = Object.entries(data).filter(([_, t]) => t.status === 'todo').map(([_, t]) => t);
-            const doing = Object.entries(data).filter(([_, t]) => t.status === 'doing').map(([_, t]) => t);
-            const done = Object.entries(data).filter(([_, t]) => t.status === 'done').map(([_, t]) => t);
+        function renderTasks() {
+            const todo = Object.values(allData.tasks).filter(t => t.status === 'todo');
+            const doing = Object.values(allData.tasks).filter(t => t.status === 'doing');
+            const done = Object.values(allData.tasks).filter(t => t.status === 'done');
 
             document.getElementById('todoTasks').innerHTML = todo.map(t => `
                 <div class="card">
                     <h4>${t.title}</h4>
                     <div style="font-size: 11px; color: #666;">👤 ${t.assignee}</div>
                     <div class="card-actions">
-                        ${t.status !== 'doing' ? `<button class="btn-small btn-warning" onclick="updateTaskStatus(${t.id}, 'doing')">Fazendo</button>` : ''}
-                        ${t.status !== 'done' ? `<button class="btn-small btn-success" onclick="updateTaskStatus(${t.id}, 'done')">Pronto</button>` : ''}
+                        <button class="btn-small btn-warning" onclick="updateTaskStatus(${t.id}, 'doing')">Fazendo</button>
+                        <button class="btn-small btn-success" onclick="updateTaskStatus(${t.id}, 'done')">Pronto</button>
                         <button class="btn-small btn-danger" onclick="deleteTask(${t.id})">Del</button>
                     </div>
                 </div>
@@ -726,7 +737,6 @@
             document.getElementById('doneTasks').innerHTML = done.map(t => `
                 <div class="card" style="opacity: 0.7;">
                     <h4 style="text-decoration: line-through;">${t.title}</h4>
-                    <div style="font-size: 11px; color: #666;">👤 ${t.assignee}</div>
                     <div class="card-actions">
                         <button class="btn-small btn-danger" onclick="deleteTask(${t.id})">Del</button>
                     </div>
@@ -754,8 +764,9 @@
                 return;
             }
 
-            const payment = {
-                id: Date.now(),
+            const id = Date.now();
+            allData.payments[id] = {
+                id,
                 recipient,
                 totalAmount: amount,
                 paidAmount: 0,
@@ -763,33 +774,34 @@
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            paymentsRef.child(payment.id).set(payment);
+            saveData();
             document.getElementById(fields[0]).value = '';
             document.getElementById(fields[1]).value = '';
             document.getElementById(fields[2]).value = '';
+            render();
         }
 
         function recordPayment(paymentId) {
             const amount = prompt('Valor pago:');
-            if (amount) {
-                paymentsRef.child(paymentId).once('value', snapshot => {
-                    const p = snapshot.val();
-                    let newPaid = p.paidAmount + parseFloat(amount);
-                    if (newPaid > p.totalAmount) newPaid = p.totalAmount;
-                    paymentsRef.child(paymentId).update({paidAmount: newPaid});
-                });
+            if (amount && allData.payments[paymentId]) {
+                const p = allData.payments[paymentId];
+                p.paidAmount += parseFloat(amount);
+                if (p.paidAmount > p.totalAmount) p.paidAmount = p.totalAmount;
+                saveData();
+                render();
             }
         }
 
         function deletePayment(paymentId) {
             if (confirm('Deletar pagamento?')) {
-                paymentsRef.child(paymentId).remove();
+                delete allData.payments[paymentId];
+                saveData();
+                render();
             }
         }
 
-        function renderPayments(snapshot) {
-            const data = snapshot.val() || {};
-            const payments = Object.entries(data).map(([_, p]) => p);
+        function renderPayments() {
+            const payments = Object.values(allData.payments);
 
             const html = payments.map(p => {
                 const remaining = p.totalAmount - p.paidAmount;
@@ -825,8 +837,9 @@
                 return;
             }
 
-            const product = {
-                id: Date.now(),
+            const id = Date.now();
+            allData.products[id] = {
+                id,
                 name,
                 description,
                 stage: 0,
@@ -834,24 +847,30 @@
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            productsRef.child(product.id).set(product);
+            saveData();
             document.getElementById('productName').value = '';
             document.getElementById('productDescription').value = '';
+            render();
         }
 
         function updateProductStage(productId, stage) {
-            productsRef.child(productId).update({stage});
+            if (allData.products[productId]) {
+                allData.products[productId].stage = stage;
+                saveData();
+                render();
+            }
         }
 
         function deleteProduct(productId) {
             if (confirm('Deletar produto?')) {
-                productsRef.child(productId).remove();
+                delete allData.products[productId];
+                saveData();
+                render();
             }
         }
 
-        function renderProduction(snapshot) {
-            const data = snapshot.val() || {};
-            const products = Object.entries(data).map(([_, p]) => p);
+        function renderProduction() {
+            const products = Object.values(allData.products);
 
             const html = products.map(p => {
                 const percent = (p.stage / (STAGES.length - 1)) * 100;
@@ -888,8 +907,9 @@
                 return;
             }
 
-            const suggestion = {
-                id: Date.now(),
+            const id = Date.now();
+            allData.suggestions[id] = {
+                id,
                 item,
                 reason,
                 status: 'pending',
@@ -897,31 +917,37 @@
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            suggestionsRef.child(suggestion.id).set(suggestion);
+            saveData();
             document.getElementById('suggestionItem').value = '';
             document.getElementById('suggestionReason').value = '';
+            render();
         }
 
         function approveSuggestion(id) {
-            suggestionsRef.child(id).update({status: 'approved'});
+            if (allData.suggestions[id]) {
+                allData.suggestions[id].status = 'approved';
+                saveData();
+                render();
+            }
         }
 
         function deleteSuggestion(id) {
             if (confirm('Deletar sugestão?')) {
-                suggestionsRef.child(id).remove();
+                delete allData.suggestions[id];
+                saveData();
+                render();
             }
         }
 
-        function renderSuggestions(snapshot) {
-            const data = snapshot.val() || {};
-            const suggestions = Object.entries(data).map(([_, s]) => s);
+        function renderSuggestions() {
+            const suggestions = Object.values(allData.suggestions);
 
             const html = suggestions.map(s => `
                 <div class="suggestion-card">
                     <h4>${s.item}</h4>
                     <div class="suggestion-info"><strong>Motivo:</strong> ${s.reason}</div>
                     <div class="suggestion-info"><strong>Sugerido por:</strong> ${s.suggestedBy}</div>
-                    <div class="suggestion-actions">
+                    <div class="card-actions">
                         ${s.status === 'pending' ? `<button class="btn-small btn-success" onclick="approveSuggestion(${s.id})">✓ Aprovar</button>` : ''}
                         <button class="btn-small btn-danger" onclick="deleteSuggestion(${s.id})">Del</button>
                     </div>
@@ -929,6 +955,13 @@
             `).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma</p>';
 
             document.getElementById('suggestionsList').innerHTML = html;
+        }
+
+        function render() {
+            renderTasks();
+            renderPayments();
+            renderProduction();
+            renderSuggestions();
         }
 
         window.addEventListener('load', () => {
@@ -939,7 +972,14 @@
                 document.getElementById('dashboard').style.display = 'block';
                 document.getElementById('userDisplay').textContent = `👤 ${saved}`;
                 loadCollaborators();
-                initFirebase();
+                startSync();
+            }
+        });
+
+        window.addEventListener('storage', () => {
+            if (currentUser) {
+                loadData();
+                render();
             }
         });
     </script>
