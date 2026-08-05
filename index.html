@@ -3,28 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Triondas - Gestão Sincronizada</title>
+    <title>Triondas - Gestão Pessoal</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             padding: 20px;
         }
-
         .login-container {
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
         }
-
         .login-box {
             background: white;
             border-radius: 10px;
@@ -33,24 +26,20 @@
             width: 100%;
             max-width: 400px;
         }
-
         .login-box h1 {
             color: #333;
             margin-bottom: 30px;
             text-align: center;
         }
-
         .form-group {
             margin-bottom: 20px;
         }
-
         .form-group label {
             display: block;
             margin-bottom: 8px;
             color: #555;
             font-weight: 500;
         }
-
         .form-group input {
             width: 100%;
             padding: 12px;
@@ -58,7 +47,6 @@
             border-radius: 5px;
             font-size: 16px;
         }
-
         .btn {
             width: 100%;
             padding: 12px;
@@ -69,11 +57,7 @@
             font-size: 16px;
             cursor: pointer;
         }
-
-        .btn:hover {
-            background: #764ba2;
-        }
-
+        .btn:hover { background: #764ba2; }
         .btn-small {
             padding: 8px 12px;
             font-size: 13px;
@@ -81,33 +65,15 @@
             border: none;
             border-radius: 4px;
         }
-
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-success {
-            background: #28a745;
-            color: white;
-        }
-
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-        }
-
-        .btn-warning {
-            background: #ffc107;
-            color: #333;
-        }
-
+        .btn-primary { background: #667eea; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: #333; }
         .dashboard {
             display: none;
             max-width: 1600px;
             margin: 0 auto;
         }
-
         .header {
             background: white;
             padding: 20px;
@@ -118,21 +84,7 @@
             align-items: center;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
-
-        .header h1 {
-            color: #333;
-        }
-
-        .sync-status {
-            display: inline-block;
-            padding: 8px 12px;
-            background: #d4edda;
-            color: #155724;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
+        .header h1 { color: #333; }
         .logout-btn {
             padding: 10px 20px;
             background: #dc3545;
@@ -141,7 +93,6 @@
             border-radius: 5px;
             cursor: pointer;
         }
-
         .tabs-nav {
             display: flex;
             gap: 10px;
@@ -152,7 +103,6 @@
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             flex-wrap: wrap;
         }
-
         .tab-btn {
             padding: 10px 20px;
             background: #f0f0f0;
@@ -162,34 +112,28 @@
             font-weight: 500;
             font-size: 14px;
         }
-
         .tab-btn.active {
             background: #667eea;
             color: white;
         }
-
         .tab-content {
             display: none;
         }
-
         .tab-content.active {
             display: block;
         }
-
         .main-grid {
             display: grid;
             grid-template-columns: 2fr 1fr;
             gap: 20px;
             margin-bottom: 20px;
         }
-
         .section {
             background: white;
             padding: 20px;
             border-radius: 10px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
-
         .section-title {
             color: #333;
             margin-bottom: 15px;
@@ -197,25 +141,21 @@
             border-bottom: 2px solid #667eea;
             padding-bottom: 10px;
         }
-
         .form-box {
             background: #f8f9fa;
             padding: 15px;
             border-radius: 5px;
             margin-bottom: 20px;
         }
-
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             margin-bottom: 10px;
         }
-
         .form-row.full {
             grid-template-columns: 1fr;
         }
-
         .form-box input, .form-box textarea, .form-box select {
             padding: 8px;
             border: 1px solid #ddd;
@@ -223,26 +163,22 @@
             font-family: inherit;
             font-size: 13px;
         }
-
         .kanban-board {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 15px;
         }
-
         .kanban-column {
             background: #f8f9fa;
             border-radius: 5px;
             padding: 12px;
             border-top: 3px solid #667eea;
         }
-
         .kanban-column h3 {
             color: #333;
             font-size: 14px;
             margin-bottom: 10px;
         }
-
         .card {
             background: white;
             border-left: 4px solid #667eea;
@@ -252,25 +188,21 @@
             font-size: 13px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
-
         .card h4 {
             color: #333;
             margin-bottom: 4px;
             font-size: 14px;
         }
-
         .card p {
             color: #666;
             margin-bottom: 6px;
             font-size: 12px;
         }
-
         .card-actions {
             display: flex;
             gap: 4px;
             margin-top: 8px;
         }
-
         .card-actions button {
             flex: 1;
             padding: 4px 6px;
@@ -279,7 +211,6 @@
             border: none;
             border-radius: 3px;
         }
-
         .payment-card {
             background: #f8f9fa;
             padding: 12px;
@@ -287,38 +218,32 @@
             margin-bottom: 12px;
             border-left: 4px solid #ffc107;
         }
-
         .payment-header {
             display: flex;
             justify-content: space-between;
             margin-bottom: 8px;
         }
-
         .payment-header h4 {
             color: #333;
             font-size: 15px;
             margin: 0;
         }
-
         .payment-amount {
             font-weight: bold;
             color: #667eea;
         }
-
         .production-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 20px;
             margin-bottom: 20px;
         }
-
         .production-card {
             background: #f8f9fa;
             padding: 15px;
             border-radius: 5px;
             border-left: 4px solid #667eea;
         }
-
         .production-item {
             background: white;
             padding: 12px;
@@ -326,25 +251,21 @@
             margin-bottom: 12px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
-
         .production-item h4 {
             color: #333;
             margin-bottom: 8px;
             font-size: 14px;
         }
-
         .production-stages {
             display: flex;
             justify-content: space-between;
             margin-bottom: 10px;
             font-size: 11px;
         }
-
         .stage {
             text-align: center;
             flex: 1;
         }
-
         .stage-dot {
             width: 20px;
             height: 20px;
@@ -358,15 +279,8 @@
             font-size: 9px;
             color: white;
         }
-
-        .stage-dot.active {
-            background: #667eea;
-        }
-
-        .stage-dot.completed {
-            background: #28a745;
-        }
-
+        .stage-dot.active { background: #667eea; }
+        .stage-dot.completed { background: #28a745; }
         .suggestion-card {
             background: white;
             padding: 12px;
@@ -375,19 +289,16 @@
             border-left: 4px solid #ffc107;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
-
         .suggestion-card h4 {
             color: #333;
             margin-bottom: 5px;
             font-size: 14px;
         }
-
         .suggestion-info {
             color: #666;
             font-size: 12px;
             margin-bottom: 8px;
         }
-
         @media (max-width: 1200px) {
             .main-grid { grid-template-columns: 1fr; }
             .kanban-board { grid-template-columns: 1fr; }
@@ -399,11 +310,11 @@
     <div class="login-container" id="loginContainer">
         <div class="login-box">
             <h1>🏗️ Triondas</h1>
-            <h2 style="text-align: center; color: #666; font-size: 16px; margin-bottom: 30px;">Gestão Sincronizada</h2>
+            <h2 style="text-align: center; color: #666; font-size: 16px; margin-bottom: 30px;">Gestão Pessoal</h2>
 
             <div class="form-group">
                 <label for="username">Usuário</label>
-                <input type="text" id="username" placeholder="rumennig, lucas ou paulo">
+                <input type="text" id="username" placeholder="Digite seu nome">
             </div>
 
             <div class="form-group">
@@ -414,8 +325,8 @@
             <button class="btn" onclick="login()">Entrar</button>
 
             <div style="margin-top: 20px; text-align: center; font-size: 12px; color: #666;">
-                <p><strong>Sincronização em Tempo Real ✅</strong></p>
-                <p style="font-size: 11px; margin-top: 10px;">Todos os PCs na mesma rede veem as atualizações</p>
+                <p><strong>Dados salvos permanentemente ✅</strong></p>
+                <p style="font-size: 11px; margin-top: 10px;">Funciona em qualquer navegador/aba</p>
             </div>
         </div>
     </div>
@@ -424,7 +335,6 @@
         <div class="header">
             <h1>🏗️ Triondas</h1>
             <div>
-                <span class="sync-status" id="syncStatus">🔄 Sincronizando...</span>
                 <span id="userDisplay" style="color: #666; margin: 0 15px;"></span>
                 <button class="logout-btn" onclick="logout()">Sair</button>
             </div>
@@ -450,7 +360,9 @@
                             <div class="form-group">
                                 <label>Responsável</label>
                                 <select id="taskAssignee">
-                                    <option value="">Selecione</option>
+                                    <option value="Rumennig">Rumennig</option>
+                                    <option value="Lucas">Lucas</option>
+                                    <option value="Paulo">Paulo</option>
                                 </select>
                             </div>
                         </div>
@@ -575,15 +487,58 @@
     </div>
 
     <script>
-        const COLLABORATORS = {'rumennig': 'Rumennig', 'lucas': 'Lucas', 'paulo': 'Paulo'};
         const STAGES = ['Tecido Comprado', 'No Corte', 'Em Produção', 'Chegou em Loja'];
-        const SYNC_KEY = 'triondas_sync_data';
-        const SYNC_INTERVAL = 2000;
+        const DB_NAME = 'triondas_db';
+        const STORE_NAME = 'data';
 
+        let db = null;
         let currentUser = null;
-        let allData = {tasks: {}, payments: {}, products: {}, suggestions: {}};
 
-        function login() {
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve();
+                };
+
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(STORE_NAME)) {
+                        database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        function saveToDB(data) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readwrite');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.put({id: 'triondas_data', ...data});
+
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => resolve();
+            });
+        }
+
+        function loadFromDB() {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([STORE_NAME], 'readonly');
+                const store = transaction.objectStore(STORE_NAME);
+                const request = store.get('triondas_data');
+
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    const data = request.result || {tasks: {}, payments: {}, products: {}, suggestions: {}};
+                    resolve(data);
+                };
+            });
+        }
+
+        async function login() {
             const username = document.getElementById('username').value.trim();
             const password = document.getElementById('password').value.trim();
 
@@ -598,8 +553,8 @@
             document.getElementById('dashboard').style.display = 'block';
             document.getElementById('userDisplay').textContent = `👤 ${username}`;
 
-            loadCollaborators();
-            startSync();
+            await loadData();
+            render();
         }
 
         function logout() {
@@ -611,40 +566,13 @@
             document.getElementById('password').value = '';
         }
 
-        function startSync() {
-            loadData();
-            render();
-            setInterval(() => {
-                loadData();
-                render();
-            }, SYNC_INTERVAL);
-            updateSyncStatus('✅ Sincronizado', false);
+        async function loadData() {
+            const data = await loadFromDB();
+            window.allData = data;
         }
 
-        function loadData() {
-            try {
-                const stored = localStorage.getItem(SYNC_KEY);
-                if (stored) {
-                    allData = JSON.parse(stored);
-                }
-            } catch (e) {
-                console.error('Erro ao carregar dados', e);
-            }
-        }
-
-        function saveData() {
-            try {
-                localStorage.setItem(SYNC_KEY, JSON.stringify(allData));
-                updateSyncStatus('✅ Sincronizado', false);
-            } catch (e) {
-                updateSyncStatus('❌ Erro', true);
-            }
-        }
-
-        function updateSyncStatus(msg, error) {
-            const status = document.getElementById('syncStatus');
-            status.textContent = msg;
-            status.className = error ? 'sync-status' : 'sync-status';
+        async function saveData() {
+            await saveToDB(window.allData);
         }
 
         function switchTab(tab) {
@@ -654,62 +582,49 @@
             event.target.classList.add('active');
         }
 
-        function loadCollaborators() {
-            const select = document.getElementById('taskAssignee');
-            select.innerHTML = '<option value="">Selecione</option>';
-            Object.entries(COLLABORATORS).forEach(([key, name]) => {
-                const option = document.createElement('option');
-                option.value = key;
-                option.textContent = name;
-                select.appendChild(option);
-            });
-        }
-
-        function addTask() {
+        async function addTask() {
             const title = document.getElementById('taskTitle').value.trim();
             const assignee = document.getElementById('taskAssignee').value;
 
-            if (!title || !assignee) {
-                alert('Preencha todos os campos');
+            if (!title) {
+                alert('Preencha o título');
                 return;
             }
 
             const id = Date.now();
-            allData.tasks[id] = {
+            window.allData.tasks[id] = {
                 id,
                 title,
-                assignee: COLLABORATORS[assignee],
+                assignee,
                 status: 'todo',
-                createdBy: currentUser,
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            saveData();
+            await saveData();
             document.getElementById('taskTitle').value = '';
-            document.getElementById('taskAssignee').value = '';
             render();
         }
 
-        function updateTaskStatus(taskId, newStatus) {
-            if (allData.tasks[taskId]) {
-                allData.tasks[taskId].status = newStatus;
-                saveData();
+        async function updateTaskStatus(taskId, newStatus) {
+            if (window.allData.tasks[taskId]) {
+                window.allData.tasks[taskId].status = newStatus;
+                await saveData();
                 render();
             }
         }
 
-        function deleteTask(taskId) {
+        async function deleteTask(taskId) {
             if (confirm('Deletar tarefa?')) {
-                delete allData.tasks[taskId];
-                saveData();
+                delete window.allData.tasks[taskId];
+                await saveData();
                 render();
             }
         }
 
         function renderTasks() {
-            const todo = Object.values(allData.tasks).filter(t => t.status === 'todo');
-            const doing = Object.values(allData.tasks).filter(t => t.status === 'doing');
-            const done = Object.values(allData.tasks).filter(t => t.status === 'done');
+            const todo = Object.values(window.allData.tasks).filter(t => t.status === 'todo');
+            const doing = Object.values(window.allData.tasks).filter(t => t.status === 'doing');
+            const done = Object.values(window.allData.tasks).filter(t => t.status === 'done');
 
             document.getElementById('todoTasks').innerHTML = todo.map(t => `
                 <div class="card">
@@ -726,7 +641,6 @@
             document.getElementById('doingTasks').innerHTML = doing.map(t => `
                 <div class="card">
                     <h4>${t.title}</h4>
-                    <div style="font-size: 11px; color: #666;">👤 ${t.assignee}</div>
                     <div class="card-actions">
                         <button class="btn-small btn-success" onclick="updateTaskStatus(${t.id}, 'done')">Pronto</button>
                         <button class="btn-small btn-danger" onclick="deleteTask(${t.id})">Del</button>
@@ -744,17 +658,17 @@
             `).join('') || '<p style="color: #999; font-size: 12px;">Nenhuma</p>';
         }
 
-        function addPaymentToPay() {
+        async function addPaymentToPay() {
             const fields = ['payToRecipient', 'payToAmount', 'payToPixKey'];
-            addPayment_Internal(fields);
+            await addPayment_Internal(fields);
         }
 
-        function addPaymentToPay2() {
+        async function addPaymentToPay2() {
             const fields = ['payToRecipient2', 'payToAmount2', 'payToPixKey2'];
-            addPayment_Internal(fields);
+            await addPayment_Internal(fields);
         }
 
-        function addPayment_Internal(fields) {
+        async function addPayment_Internal(fields) {
             const recipient = document.getElementById(fields[0]).value.trim();
             const amount = parseFloat(document.getElementById(fields[1]).value);
             const pixKey = document.getElementById(fields[2]).value.trim();
@@ -765,7 +679,7 @@
             }
 
             const id = Date.now();
-            allData.payments[id] = {
+            window.allData.payments[id] = {
                 id,
                 recipient,
                 totalAmount: amount,
@@ -774,34 +688,34 @@
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            saveData();
+            await saveData();
             document.getElementById(fields[0]).value = '';
             document.getElementById(fields[1]).value = '';
             document.getElementById(fields[2]).value = '';
             render();
         }
 
-        function recordPayment(paymentId) {
+        async function recordPayment(paymentId) {
             const amount = prompt('Valor pago:');
-            if (amount && allData.payments[paymentId]) {
-                const p = allData.payments[paymentId];
+            if (amount && window.allData.payments[paymentId]) {
+                const p = window.allData.payments[paymentId];
                 p.paidAmount += parseFloat(amount);
                 if (p.paidAmount > p.totalAmount) p.paidAmount = p.totalAmount;
-                saveData();
+                await saveData();
                 render();
             }
         }
 
-        function deletePayment(paymentId) {
+        async function deletePayment(paymentId) {
             if (confirm('Deletar pagamento?')) {
-                delete allData.payments[paymentId];
-                saveData();
+                delete window.allData.payments[paymentId];
+                await saveData();
                 render();
             }
         }
 
         function renderPayments() {
-            const payments = Object.values(allData.payments);
+            const payments = Object.values(window.allData.payments);
 
             const html = payments.map(p => {
                 const remaining = p.totalAmount - p.paidAmount;
@@ -828,7 +742,7 @@
             document.getElementById('payToList2').innerHTML = html;
         }
 
-        function addProduct() {
+        async function addProduct() {
             const name = document.getElementById('productName').value.trim();
             const description = document.getElementById('productDescription').value.trim();
 
@@ -838,39 +752,38 @@
             }
 
             const id = Date.now();
-            allData.products[id] = {
+            window.allData.products[id] = {
                 id,
                 name,
                 description,
                 stage: 0,
-                createdBy: currentUser,
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            saveData();
+            await saveData();
             document.getElementById('productName').value = '';
             document.getElementById('productDescription').value = '';
             render();
         }
 
-        function updateProductStage(productId, stage) {
-            if (allData.products[productId]) {
-                allData.products[productId].stage = stage;
-                saveData();
+        async function updateProductStage(productId, stage) {
+            if (window.allData.products[productId]) {
+                window.allData.products[productId].stage = stage;
+                await saveData();
                 render();
             }
         }
 
-        function deleteProduct(productId) {
+        async function deleteProduct(productId) {
             if (confirm('Deletar produto?')) {
-                delete allData.products[productId];
-                saveData();
+                delete window.allData.products[productId];
+                await saveData();
                 render();
             }
         }
 
         function renderProduction() {
-            const products = Object.values(allData.products);
+            const products = Object.values(window.allData.products);
 
             const html = products.map(p => {
                 const percent = (p.stage / (STAGES.length - 1)) * 100;
@@ -898,7 +811,7 @@
             document.getElementById('productionList').innerHTML = html;
         }
 
-        function addSuggestion() {
+        async function addSuggestion() {
             const item = document.getElementById('suggestionItem').value.trim();
             const reason = document.getElementById('suggestionReason').value.trim();
 
@@ -908,7 +821,7 @@
             }
 
             const id = Date.now();
-            allData.suggestions[id] = {
+            window.allData.suggestions[id] = {
                 id,
                 item,
                 reason,
@@ -917,30 +830,30 @@
                 createdAt: new Date().toLocaleDateString('pt-BR')
             };
 
-            saveData();
+            await saveData();
             document.getElementById('suggestionItem').value = '';
             document.getElementById('suggestionReason').value = '';
             render();
         }
 
-        function approveSuggestion(id) {
-            if (allData.suggestions[id]) {
-                allData.suggestions[id].status = 'approved';
-                saveData();
+        async function approveSuggestion(id) {
+            if (window.allData.suggestions[id]) {
+                window.allData.suggestions[id].status = 'approved';
+                await saveData();
                 render();
             }
         }
 
-        function deleteSuggestion(id) {
+        async function deleteSuggestion(id) {
             if (confirm('Deletar sugestão?')) {
-                delete allData.suggestions[id];
-                saveData();
+                delete window.allData.suggestions[id];
+                await saveData();
                 render();
             }
         }
 
         function renderSuggestions() {
-            const suggestions = Object.values(allData.suggestions);
+            const suggestions = Object.values(window.allData.suggestions);
 
             const html = suggestions.map(s => `
                 <div class="suggestion-card">
@@ -964,21 +877,16 @@
             renderSuggestions();
         }
 
-        window.addEventListener('load', () => {
+        window.addEventListener('load', async () => {
+            await initDB();
+
             const saved = localStorage.getItem('currentUser');
             if (saved) {
                 currentUser = saved;
                 document.getElementById('loginContainer').style.display = 'none';
                 document.getElementById('dashboard').style.display = 'block';
                 document.getElementById('userDisplay').textContent = `👤 ${saved}`;
-                loadCollaborators();
-                startSync();
-            }
-        });
-
-        window.addEventListener('storage', () => {
-            if (currentUser) {
-                loadData();
+                await loadData();
                 render();
             }
         });
